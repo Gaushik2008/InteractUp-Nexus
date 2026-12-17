@@ -4,6 +4,8 @@ import Home from './pages/Home'
 import Initiatives from './pages/Initiatives'
 import Partners from './pages/Partners'
 import NotFound from './pages/NotFound'
+import Competitions from './pages/Competitions'
+import Apply from './pages/Apply'
 import Students from './pages/Students'
 import Colleges from './pages/Colleges'
 import Community from './pages/Community'
@@ -44,6 +46,8 @@ export default function App() {
         <Route path="circle-match" element={<CircleMatch />} />
         <Route path="faq" element={<Faq />} />
         <Route path="immersion" element={<Immersion />} />
+        <Route path="competitions" element={<Competitions />} />
+        <Route path="apply" element={<Apply />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

@@ -1,7 +1,7 @@
 import sys, json, re, subprocess, time, urllib.parse
 from playwright.sync_api import sync_playwright
 BASE='http://localhost:4173'
-ROUTES=['/','/students','/colleges','/partners','/community','/initiatives','/immersion','/tools','/booth','/streak','/linkedin-builder','/circle-match','/gallery','/committee','/governance','/impact','/faq','/contact','/members','/nope']
+ROUTES=['/','/students','/colleges','/partners','/community','/initiatives','/immersion','/tools','/booth','/streak','/linkedin-builder','/circle-match','/gallery','/committee','/governance','/impact','/faq','/contact','/members','/competitions','/apply','/nope']
 res=[]; fails=[]
 def ok(name,cond,detail=''):
     res.append((name,bool(cond)))
@@ -29,7 +29,7 @@ with sync_playwright() as p:
     ctx=b.new_context(viewport={'width':1280,'height':800},permissions=['microphone']); pg=ctx.new_page()
     def go(r): pg.goto(BASE+r); pg.wait_for_load_state('networkidle')
     # scroll to top on navigation
-    go('/'); pg.evaluate('window.scrollTo(0,1500)'); pg.click('nav[aria-label=Primary] >> text=FAQ'); pg.wait_for_timeout(300)
+    go('/'); pg.evaluate('window.scrollTo(0,1500)'); pg.click('nav[aria-label=Primary] >> text=Impact'); pg.wait_for_timeout(300)
     ok('route change scrolls to top',pg.evaluate('window.scrollY')<5)
     # initiatives filter
     go('/initiatives'); ok('13 initiatives shown',pg.locator('article').count()==13)

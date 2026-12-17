@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { LINKS } from '../data/links'
 import { INITIATIVES, LIVE_PROJECTS } from '../data/initiatives'
 import { STATS } from '../data/content'
+import { COMPETITIONS } from '../data/competitions'
 import Reveal from '../components/Reveal'
 import { useTitle } from '../hooks'
 
@@ -78,6 +79,14 @@ export default function Home() {
           <h3 className="cond text-[clamp(1.6rem,3.2vw,2.6rem)] !text-inherit group-hover:!text-ink-950">{a.title}</h3>
           <p className="col-span-2 col-start-2 row-start-2 text-slate-300 transition-colors duration-500 group-hover:text-ink-950 md:col-span-1 md:col-start-auto md:row-start-auto">{a.body}</p>
           <span aria-hidden className="col-start-3 row-start-1 text-2xl transition-transform duration-500 group-hover:translate-x-1 md:col-start-auto md:row-start-auto">→</span></Link></li>))}</ol></Reveal></div></section>
+
+    <section className="section"><div className="container-page"><Reveal>
+      <p className="eyebrow eyebrow-n">On now</p><h2 className="mt-3 text-[clamp(2rem,4.6vw,3.6rem)]">Don't just watch. Compete.</h2>
+      <ul className="mt-10 border-t border-white/25">{COMPETITIONS.slice(0, 5).map(c => (
+        <li key={c.id}><Link to="/competitions" className="group flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-white/25 px-2 py-5 transition-colors duration-500 ease-[cubic-bezier(.22,1,.36,1)] hover:bg-accent-400 hover:text-ink-950 md:px-4">
+          <h3 className="text-lg !text-inherit group-hover:!text-ink-950 md:text-xl">{c.title}</h3>
+          <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-brand-400 group-hover:text-ink-950">{c.kind} →</span></Link></li>))}</ul>
+      <Link to="/competitions" className="btn-ghost mt-8">See all competitions</Link></Reveal></div></section>
 
     <section className="section border-y border-white/15 bg-ink-900"><div className="container-page"><Reveal>
       <p className="eyebrow eyebrow-n">13 specialised ecosystems</p><h2 className="mt-3 text-[clamp(2rem,4.6vw,3.6rem)]">Everything under one roof</h2>

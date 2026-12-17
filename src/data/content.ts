@@ -5,7 +5,7 @@ export const PATHWAYS = [
   { who: 'Startups & Builders', title: 'Funding, Summits & Global Testing Ground', body: 'Funding opportunities, latest ecosystem exposure, startup summits, business exposure & meetups, pitching competitions, plus a testing ground where new ideas are tried & tested internationally and by interested builders.' },
 ]
 export const STATS = [
-  ['6,000+', 'Community Members Pan-India'], ['45+', 'Campus Chapters & Reach'], ['Live Projects', 'Field Audits, Research & Campus Drives'],
+  ['6,000+', 'Community Members Pan-India'], ['45+', 'Campus Chapters & Reach'], ['120+', 'Public Speaking & Debate Showcases'], ['Live Projects', 'Field Audits, Research & Campus Drives'],
   ['National', 'Competitions & Case Leagues'], ['Internships', '& Freelancing Pathways'], ['Global Meets', 'International Monthly Meets'],
   ['Startup Lab', 'Pitching & Idea Testing Ground'], ['AI & Career', 'AI Updates & Career Readiness'],
 ]

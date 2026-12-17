@@ -114,3 +114,17 @@ Notes: external links not yet click-verified. Streak "Newcomer" is the only leve
 | Impact & Brand report | /impact | partial: claimed stats only; full report PENDING |
 | Member portal / Master Admin | n/a | RESTRICTED: documented only, not recreated |
 Also added vercel.json (SPA rewrites) and moved desktop nav breakpoint to xl for 12 items.
+
+## Update 2026-12-18 — homepage text supplied by project lead
+Source: full text of the original homepage (copied from interactup.in by the project lead). Treated as CONFIRMED copy.
+
+| Original section | New destination | Source status | Build status |
+|---|---|---|---|
+| Active Competitions (Be a Co-Founder; Nexus Hackathon; The Great Debate; Valuation Vanguard 2026; Impromptu Debates; Connect Circle Wellness Mixer; Soft Skills Casing Challenge) | `/competitions` (filterable) + "On now" band on Home | CONFIRMED copy. No dates or deadlines in source, so none shown | implemented |
+| Competition registration ("Apply Now & Register") | Per-card button | Destination NOT in source. Hackathon uses the Unstop link supplied by the lead; the other six use the official WhatsApp contact with a pre-filled message, labelled "form link not yet captured" | partial: real form URLs still needed |
+| Centralised Application Portal (WhatsApp + 8 programmes) | `/apply` | Descriptions CONFIRMED. Form URLs known only for WhatsApp community and Mind Nutrients | partial: 7 form URLs still needed |
+| Impact claim "120+ Public Speaking & Debate Showcases" | `STATS`, Home strip, Impact, Students | Organisation claim, unverified | implemented |
+| Pathways, 13 initiatives, live-project tracks, college benefits (7), FAQ | already present from earlier work; text matches the pasted copy | CONFIRMED | implemented |
+| Daylight Mode toggle, Team Login (original UI) | not recreated: site is dark-only by design; member/admin access is out of scope for a static prototype | CONFIRMED (exists) | deliberately omitted |
+
+Notes: homepage says "6,000+ members across 45+ Premier Campuses"; an older announcement cites 5,000 members (May 2026). Kept as a recorded conflict. The Career Vault / Core Committee benefit claims remain flagged as unverified.
