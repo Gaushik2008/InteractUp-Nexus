@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { LINKS } from '../data/links'
 import { ScrollToTop } from '../hooks'
 import Icon from '../components/Icons'
+import Logo from '../components/Logo'
 
 export const NAV_GROUPS = [
   { title: 'For you', items: [
@@ -51,7 +52,7 @@ function SidePeek({ open, onClose, returnRef }: { open: boolean; onClose: () => 
       <aside ref={panel} id="side-nav" role="dialog" aria-modal="true" aria-label="Site navigation"
         className="absolute right-0 top-0 flex h-full w-[min(24rem,92vw)] flex-col border-l border-white/10 bg-ink-900 shadow-2xl" style={{ animation: 'slideIn .55s var(--ease) both' }}>
         <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
-          <span className="font-display text-lg font-extrabold text-white">INTERACT<span className="text-accent-400">UP</span></span>
+          <Logo size={44} />
           <button ref={closeBtn} className="btn-ghost !px-4" onClick={onClose} aria-label="Close navigation">Close ✕</button>
         </div>
         <nav aria-label="Primary" className="flex-1 overflow-y-auto px-3 py-4">
@@ -85,8 +86,7 @@ export default function Layout() {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded focus:bg-white focus:p-2 focus:text-black">Skip to content</a>
       <header className="sticky top-0 z-40 border-b border-white/10 bg-ink-950/80 backdrop-blur-xl">
         <div className="container-page flex h-16 items-center justify-between gap-4">
-          <Link to="/" aria-label="InteractUp Nexus home" className="flex items-center gap-2 font-display text-lg font-extrabold tracking-tight text-white">
-            <span aria-hidden className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-brand-500 to-accent-500 text-sm">IU</span>INTERACT<span className="-ml-1.5 text-accent-400">UP</span></Link>
+          <Link to="/" aria-label="InteractUp Nexus home"><Logo size={46} className="[&>span:last-child]:hidden sm:[&>span:last-child]:inline" /></Link>
           <div className="flex items-center gap-2">
             <a className="btn-primary hidden sm:inline-flex" href={LINKS.whatsappCommunity} target="_blank" rel="noreferrer noopener">Join us</a>
             <button ref={menuBtn} className="btn-ghost" aria-haspopup="dialog" aria-expanded={open} aria-controls="side-nav" onClick={() => setOpen(true)}>
@@ -98,7 +98,7 @@ export default function Layout() {
       <main id="main" className="flex-1"><Outlet /></main>
       <footer className="border-t border-white/10 bg-ink-900/60 py-12 text-sm text-slate-400">
         <div className="container-page grid gap-8 md:grid-cols-4">
-          <div className="md:col-span-2"><p className="font-display text-lg font-bold text-white">INTERACT<span className="text-accent-400">UP</span></p><p className="mt-3 max-w-md">A hackathon concept reimagining interactup.in for the InteractUp Nexus challenge. This is not the official website. Statistics are claims made by the organisation; prototype tools run in your browser only.</p></div>
+          <div className="md:col-span-2"><Logo size={52} /><p className="mt-3 max-w-md">A hackathon concept reimagining interactup.in for the InteractUp Nexus challenge. This is not the official website. Statistics are claims made by the organisation; prototype tools run in your browser only.</p></div>
           <div><p className="font-semibold text-white">Explore</p><ul className="mt-3 grid gap-1.5">{NAV.slice(0, 6).map(n => <li key={n.to}><Link to={n.to} className="hover:text-white">{n.label}</Link></li>)}</ul></div>
           <div><p className="font-semibold text-white">Connect</p><ul className="mt-3 grid gap-1.5">
             <li><a className="hover:text-white" href={LINKS.whatsappContact} target="_blank" rel="noreferrer noopener">WhatsApp</a></li>

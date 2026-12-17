@@ -77,6 +77,10 @@ with sync_playwright() as p:
     pg.fill('textarea','I think leadership means helping people grow and take ownership um like every day basically'); pg.click('button:has-text("Stop now")'); pg.wait_for_timeout(500)
     ok('booth diagnostic shows',pg.locator('text=Your up-skilling diagnostic').count()==1)
     ok('booth counts fillers',pg.locator('dt:has-text("Filler words") + dd').inner_text().strip().isdigit())
+    # logo
+    go('/'); ok('header logo image loads',pg.evaluate("(()=>{const i=document.querySelector('header img');return !!i&&i.complete&&i.naturalWidth>0&&i.alt==='InteractUp'})()"))
+    ok('footer logo image loads',pg.evaluate("(()=>{const i=document.querySelector('footer img');return !!i&&i.complete&&i.naturalWidth>0})()"))
+    ok('favicon declared',pg.evaluate("document.querySelector('link[rel=icon]').getAttribute('href')")=='/favicon.png')
     # side-peek navigation
     for w,h in [(375,740),(1280,800)]:
         pg.set_viewport_size({'width':w,'height':h}); go('/')
