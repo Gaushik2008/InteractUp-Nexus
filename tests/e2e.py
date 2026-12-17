@@ -29,7 +29,7 @@ with sync_playwright() as p:
     ctx=b.new_context(viewport={'width':1280,'height':800},permissions=['microphone']); pg=ctx.new_page()
     def go(r): pg.goto(BASE+r); pg.wait_for_load_state('networkidle')
     # scroll to top on navigation
-    go('/'); pg.evaluate('window.scrollTo(0,1500)'); pg.click('nav[aria-label=Primary] >> text=FAQ'); pg.wait_for_timeout(300)
+    go('/'); pg.evaluate('window.scrollTo(0,1500)'); pg.click('button:has-text("Menu")'); pg.click('#side-nav >> text=FAQ'); pg.wait_for_timeout(300)
     ok('route change scrolls to top',pg.evaluate('window.scrollY')<5)
     # initiatives filter
     go('/initiatives'); ok('13 initiatives shown',pg.locator('article').count()==13)
@@ -77,10 +77,25 @@ with sync_playwright() as p:
     pg.fill('textarea','I think leadership means helping people grow and take ownership um like every day basically'); pg.click('button:has-text("Stop now")'); pg.wait_for_timeout(500)
     ok('booth diagnostic shows',pg.locator('text=Your up-skilling diagnostic').count()==1)
     ok('booth counts fillers',pg.locator('dt:has-text("Filler words") + dd').inner_text().strip().isdigit())
-    # mobile menu
-    pg.set_viewport_size({'width':375,'height':740}); go('/')
-    pg.click('button:has-text("Menu")'); ok('mobile menu opens',pg.locator('#mobile-nav').count()==1)
-    pg.click('#mobile-nav >> text=Colleges'); pg.wait_for_timeout(300); ok('mobile menu navigates+closes',pg.url.endswith('/colleges') and pg.locator('#mobile-nav').count()==0)
+    # side-peek navigation
+    for w,h in [(375,740),(1280,800)]:
+        pg.set_viewport_size({'width':w,'height':h}); go('/')
+        pg.click('button:has-text("Menu")'); pg.wait_for_timeout(400)
+        ok(f'side peek opens ({w}px)',pg.locator('#side-nav').count()==1 and pg.get_attribute('button:has-text("Menu")','aria-expanded')=='true')
+        ok(f'side peek lists 12 links + home ({w}px)',pg.locator('#side-nav nav a').count()==13)
+        ok(f'side peek focus inside ({w}px)',pg.evaluate("document.getElementById('side-nav').contains(document.activeElement)"))
+        for _ in range(30): pg.keyboard.press('Tab')
+        ok(f'focus trapped ({w}px)',pg.evaluate("document.getElementById('side-nav').contains(document.activeElement)"))
+        ok(f'body scroll locked ({w}px)',pg.evaluate("document.body.style.overflow")=='hidden')
+        ow=pg.evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth'); ok(f'no overflow with panel ({w}px)',ow<=1)
+        pg.keyboard.press('Escape'); pg.wait_for_timeout(200); ok(f'Escape closes ({w}px)',pg.locator('#side-nav').count()==0)
+        ok(f'focus returns to Menu ({w}px)',pg.evaluate("document.activeElement.textContent.includes('Menu')"))
+        pg.click('button:has-text("Menu")'); pg.click('[data-testid=backdrop]',position={'x':5,'y':300}); ok(f'backdrop closes ({w}px)',pg.locator('#side-nav').count()==0)
+        pg.click('button:has-text("Menu")'); pg.click('#side-nav >> text=Colleges'); pg.wait_for_timeout(300)
+        ok(f'navigates+closes ({w}px)',pg.url.endswith('/colleges') and pg.locator('#side-nav').count()==0)
+        ok(f'active link highlighted ({w}px)',(pg.click('button:has-text("Menu")'),pg.locator('#side-nav a[aria-current=page]').count())[1]>=1)
+        if w==1280: pg.wait_for_timeout(400); pg.screenshot(path='/home/claude/shot_sidepeek.png')
+        pg.keyboard.press('Escape')
     # keyboard: skip link + escape
     pg.set_viewport_size({'width':1280,'height':800}); go('/'); pg.keyboard.press('Tab'); ok('skip link focusable',pg.evaluate('document.activeElement.textContent').startswith('Skip'))
     # screenshots
