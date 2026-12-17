@@ -94,7 +94,7 @@ with sync_playwright() as p:
         ow=pg.evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth'); ok(f'no overflow with panel ({w}px)',ow<=1)
         pg.keyboard.press('Escape'); pg.wait_for_timeout(200); ok(f'Escape closes ({w}px)',pg.locator('#side-nav').count()==0)
         ok(f'focus returns to Menu ({w}px)',pg.evaluate("document.activeElement.textContent.includes('Menu')"))
-        pg.click('button:has-text("Menu")'); pg.click('[data-testid=backdrop]',position={'x':5,'y':300}); ok(f'backdrop closes ({w}px)',pg.locator('#side-nav').count()==0)
+        pg.click('button:has-text("Menu")'); pg.click('[data-testid=backdrop]',position={'x':w-8,'y':300}); ok(f'backdrop closes ({w}px)',pg.locator('#side-nav').count()==0)
         pg.click('button:has-text("Menu")'); pg.click('#side-nav >> text=Colleges'); pg.wait_for_timeout(300)
         ok(f'navigates+closes ({w}px)',pg.url.endswith('/colleges') and pg.locator('#side-nav').count()==0)
         ok(f'active link highlighted ({w}px)',(pg.click('button:has-text("Menu")'),pg.locator('#side-nav a[aria-current=page]').count())[1]>=1)

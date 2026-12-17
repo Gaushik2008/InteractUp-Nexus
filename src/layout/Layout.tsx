@@ -50,7 +50,7 @@ function SidePeek({ open, onClose, returnRef }: { open: boolean; onClose: () => 
     <div className="fixed inset-0 z-50">
       <div data-testid="backdrop" className="absolute inset-0 bg-ink-950/70 backdrop-blur-sm" style={{ animation: 'fadeIn .45s var(--ease) both' }} onClick={onClose} aria-hidden />
       <aside ref={panel} id="side-nav" role="dialog" aria-modal="true" aria-label="Site navigation"
-        className="absolute right-0 top-0 flex h-full w-[min(24rem,92vw)] flex-col border-l border-white/10 bg-ink-900 shadow-2xl" style={{ animation: 'slideIn .55s var(--ease) both' }}>
+        className="absolute left-0 top-0 flex h-full w-[min(24rem,88vw)] flex-col border-r border-white/10 bg-ink-900 shadow-2xl" style={{ animation: 'slideInLeft .55s var(--ease) both' }}>
         <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
           <Logo size={44} />
           <button ref={closeBtn} className="btn-ghost !px-4" onClick={onClose} aria-label="Close navigation">Close ✕</button>
@@ -85,13 +85,13 @@ export default function Layout() {
       <ScrollToTop />
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded focus:bg-white focus:p-2 focus:text-black">Skip to content</a>
       <header className="sticky top-0 z-40 border-b border-white/10 bg-ink-950/80 backdrop-blur-xl">
-        <div className="container-page flex h-16 items-center justify-between gap-4">
-          <Link to="/" aria-label="InteractUp Nexus home"><Logo size={46} className="[&>span:last-child]:hidden sm:[&>span:last-child]:inline" /></Link>
-          <div className="flex items-center gap-2">
-            <a className="btn-primary hidden sm:inline-flex" href={LINKS.whatsappCommunity} target="_blank" rel="noreferrer noopener">Join us</a>
-            <button ref={menuBtn} className="btn-ghost" aria-haspopup="dialog" aria-expanded={open} aria-controls="side-nav" onClick={() => setOpen(true)}>
-              <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h10" /></svg>Menu</button>
+        <div className="container-page flex h-16 items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+            <button ref={menuBtn} className="btn-ghost !px-3.5 sm:!px-5" aria-haspopup="dialog" aria-expanded={open} aria-controls="side-nav" onClick={() => setOpen(true)}>
+              <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h10" /></svg><span className="hidden min-[420px]:inline">Menu</span><span className="sr-only min-[420px]:hidden">Menu</span></button>
+            <Link to="/" aria-label="InteractUp Nexus home"><Logo size={44} className="[&>span:last-child]:hidden md:[&>span:last-child]:inline" /></Link>
           </div>
+          <a className="btn-primary" href={LINKS.whatsappCommunity} target="_blank" rel="noreferrer noopener">Join us</a>
         </div>
       </header>
       <SidePeek open={open} onClose={close} returnRef={menuBtn} />

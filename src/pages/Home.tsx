@@ -19,17 +19,18 @@ export default function Home() {
   return (<>
     <section className="relative overflow-hidden">
       <div aria-hidden className="absolute -top-40 left-1/2 h-[28rem] w-[60rem] -translate-x-1/2 rounded-full bg-brand-500/25 blur-3xl" />
-      <Link to="/booth" className="float absolute right-[6%] top-1/2 hidden w-64 -translate-y-1/2 rounded-3xl border border-white/15 bg-white/5 p-5 backdrop-blur-md transition hover:border-brand-400/60 xl:block">
+      
+      <div aria-hidden className="float absolute bottom-10 left-[6%] hidden h-14 w-14 rounded-full bg-accent-500/30 blur-md lg:block" style={{ animationDelay: '1.5s' }} />
+      <div className="container-page relative py-14 sm:py-20 md:py-28 2xl:py-40" style={{ animation: 'rise .95s cubic-bezier(.22,1,.36,1) both' }}>
+        <Link to="/booth" className="float absolute right-4 top-1/2 hidden w-64 -translate-y-1/2 lg:right-8 rounded-3xl border border-white/15 bg-white/5 p-5 backdrop-blur-md transition hover:border-brand-400/60 xl:block">
         <span className="icon-box"><Icon name="mic" /></span>
         <p className="mt-3 text-xs uppercase tracking-widest text-accent-400">Try it now</p>
         <p className="mt-1 font-display text-lg font-bold text-white">30-second speaker booth</p>
         <p className="mt-1 text-sm text-slate-300">Get a topic, speak, see your diagnostic.</p>
       </Link>
-      <div aria-hidden className="float absolute bottom-10 left-[6%] hidden h-14 w-14 rounded-full bg-accent-500/30 blur-md lg:block" style={{ animationDelay: '1.5s' }} />
-      <div className="container-page relative py-20 md:py-32" style={{ animation: 'rise .95s cubic-bezier(.22,1,.36,1) both' }}>
         <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs text-slate-200"><span className="live-dot h-2 w-2 rounded-full bg-mint-400" aria-hidden />Free global public speaking & leadership community</p>
-        <h1 className="gradient-text mt-6 max-w-4xl text-4xl font-extrabold leading-[1.1] sm:text-5xl md:text-7xl">You don't have to be great to start, but you have to start to be great.</h1>
-        <p className="mt-6 max-w-2xl text-lg text-slate-300">Conquer stage fear, master impromptu speaking and debate, run live industry projects and connect with students, professionals and founders worldwide.</p>
+        <h1 className="gradient-text mt-6 max-w-4xl text-[2.1rem] font-extrabold leading-[1.1] sm:text-5xl lg:text-6xl 2xl:text-[5.5rem]">You don't have to be great to start, but you have to start to be great.</h1>
+        <p className="mt-6 max-w-2xl text-base text-slate-300 sm:text-lg 2xl:max-w-3xl 2xl:text-xl">Conquer stage fear, master impromptu speaking and debate, run live industry projects and connect with students, professionals and founders worldwide.</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link className="btn-primary" to="/circle-match">Find your circle <Icon name="arrow" className="h-4 w-4" /></Link>
           <a className="btn-ghost" href={LINKS.whatsappCommunity} target="_blank" rel="noreferrer noopener">Join official WhatsApp</a>
@@ -39,7 +40,7 @@ export default function Home() {
     </section>
 
     <section aria-label="InteractUp at a glance" className="border-y border-white/5 bg-ink-900/60"><div className="container-page py-8">
-      <dl className="grid grid-cols-2 gap-6 md:grid-cols-4">{STATS.slice(0, 4).map(([a, b]) => <div key={a}><dt className="font-display text-3xl font-extrabold text-white">{a}</dt><dd className="text-sm text-slate-400">{b}</dd></div>)}</dl>
+      <dl className="grid grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-4 lg:gap-6">{STATS.slice(0, 4).map(([a, b]) => <div key={a}><dt className="font-display text-2xl font-extrabold text-white sm:text-3xl">{a}</dt><dd className="text-sm text-slate-400">{b}</dd></div>)}</dl>
       <p className="mt-4 text-xs text-slate-500">Figures are claims made by the organisation, not independently verified.</p></div></section>
 
     <section className="section"><div className="container-page"><Reveal>
