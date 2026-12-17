@@ -65,7 +65,7 @@ with sync_playwright() as p:
     go('/linkedin-builder'); pg.fill('#w','I spoke for 2 minutes without notes.'); pg.click('button:has-text("Generate post")')
     ok('linkedin post generated','2 minutes' in pg.inner_text('pre') and '#InteractUp' in pg.inner_text('pre'))
     # gallery
-    go('/gallery'); pg.click('[role=tab]:has-text("Leader Talks")'); ok('gallery filter selects',pg.locator('[role=tab][aria-selected=true]').inner_text()=='Leader Talks')
+    go('/gallery'); pg.click('[role=tab]:has-text("Leader Talks")'); ok('gallery filter selects',pg.locator('[role=tab][aria-selected=true]').inner_text().lower()=='leader talks')
     # contact volunteer
     go('/contact'); pg.click('button:has-text("Want to volunteer?")'); ok('volunteer confirm dialog',pg.locator('[role=dialog]').count()==1)
     h=pg.locator('[role=dialog] a').get_attribute('href'); ok('volunteer link encoded wa','918383848516' in h and 'volunteer' in urllib.parse.unquote(h))

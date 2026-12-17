@@ -9,7 +9,7 @@ export const NAV = [
   { to: '/tools', label: 'Tools' }, { to: '/gallery', label: 'Gallery' }, { to: '/committee', label: 'Committee' },
   { to: '/impact', label: 'Impact' }, { to: '/faq', label: 'FAQ' }, { to: '/contact', label: 'Contact' },
 ]
-const link = ({ isActive }: { isActive: boolean }) => `relative py-1 transition-colors duration-300 after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:origin-left after:rounded after:bg-accent-400 after:transition-transform after:duration-500 after:ease-[cubic-bezier(.22,1,.36,1)] ${isActive ? 'text-white after:scale-x-100' : 'text-slate-400 after:scale-x-0 hover:text-white hover:after:scale-x-50'}`
+const link = ({ isActive }: { isActive: boolean }) => `relative py-1 font-mono text-[11px] uppercase tracking-[0.1em] transition-colors duration-300 after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:origin-left after:bg-accent-400 after:transition-transform after:duration-500 after:ease-[cubic-bezier(.22,1,.36,1)] ${isActive ? 'text-slate-100 after:scale-x-100' : 'text-slate-400 after:scale-x-0 hover:text-slate-100 hover:after:scale-x-50'}`
 
 export default function Layout() {
   const [open, setOpen] = useState(false)
@@ -20,11 +20,10 @@ export default function Layout() {
     <div className="flex min-h-screen flex-col">
       <ScrollToTop />
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded focus:bg-white focus:p-2 focus:text-black">Skip to content</a>
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-ink-950/80 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-white/20 bg-ink-950">
         <div className="container-page flex h-16 items-center justify-between gap-4">
-          <Link to="/" aria-label="InteractUp Nexus home" className="flex items-center gap-2 font-display text-lg font-extrabold tracking-tight text-white">
-            <span aria-hidden className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-brand-500 to-accent-500 text-sm">IU</span>INTERACT<span className="-ml-1.5 text-accent-400">UP</span></Link>
-          <nav aria-label="Primary" className="hidden items-center gap-3.5 text-[13px] xl:flex">{NAV.map(n => <NavLink key={n.to} to={n.to} className={link}>{n.label}</NavLink>)}</nav>
+          <Link to="/" aria-label="InteractUp Nexus home" className="flex items-center gap-2.5"><span aria-hidden className="h-3.5 w-3.5 rounded-full bg-brand-500" /><span className="cond text-2xl !text-slate-100">Interact<span className="text-accent-400">Up</span></span></Link>
+          <nav aria-label="Primary" className="hidden items-center gap-4 xl:flex">{NAV.map(n => <NavLink key={n.to} to={n.to} className={link}>{n.label}</NavLink>)}</nav>
           <div className="flex items-center gap-2">
             <a className="btn-primary hidden sm:inline-flex" href={LINKS.whatsappCommunity} target="_blank" rel="noreferrer noopener">Join us</a>
             <button className="btn-ghost xl:hidden" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}>{open ? 'Close' : 'Menu'}</button>
@@ -36,9 +35,9 @@ export default function Layout() {
         </nav>)}
       </header>
       <main id="main" className="flex-1"><Outlet /></main>
-      <footer className="border-t border-white/10 bg-ink-900/60 py-12 text-sm text-slate-400">
+      <footer className="border-t border-white/20 bg-ink-900 pt-12 text-sm text-slate-400">
         <div className="container-page grid gap-8 md:grid-cols-4">
-          <div className="md:col-span-2"><p className="font-display text-lg font-bold text-white">INTERACT<span className="text-accent-400">UP</span></p><p className="mt-3 max-w-md">A hackathon concept reimagining interactup.in for the InteractUp Nexus challenge. This is not the official website. Statistics are claims made by the organisation; prototype tools run in your browser only.</p></div>
+          <div className="md:col-span-2"><p className="cond text-3xl !text-slate-100">Interact<span className="text-accent-400">Up</span> <span className="font-mono text-xs tracking-[0.2em] text-slate-400">NEXUS</span></p><p className="mt-3 max-w-md">A hackathon concept reimagining interactup.in for the InteractUp Nexus challenge. This is not the official website. Statistics are claims made by the organisation; prototype tools run in your browser only.</p></div>
           <div><p className="font-semibold text-white">Explore</p><ul className="mt-3 grid gap-1.5">{NAV.slice(0, 6).map(n => <li key={n.to}><Link to={n.to} className="hover:text-white">{n.label}</Link></li>)}</ul></div>
           <div><p className="font-semibold text-white">Connect</p><ul className="mt-3 grid gap-1.5">
             <li><a className="hover:text-white" href={LINKS.whatsappContact} target="_blank" rel="noreferrer noopener">WhatsApp</a></li>
@@ -48,6 +47,7 @@ export default function Layout() {
             <li><Link className="hover:text-white" to="/governance">Accountability policy</Link></li>
             <li><Link className="hover:text-white" to="/members">Member portal</Link></li></ul></div>
         </div>
+      <p aria-hidden className="cond outline-word mt-12 select-none overflow-hidden whitespace-nowrap text-center text-[clamp(3rem,13vw,12rem)] leading-[.8]">Interactup</p>
       </footer>
     </div>
   )
