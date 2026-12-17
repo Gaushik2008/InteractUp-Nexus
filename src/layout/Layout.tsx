@@ -45,7 +45,8 @@ export default function Layout() {
             <li><a className="hover:text-white" href={LINKS.linkedin} target="_blank" rel="noreferrer noopener">LinkedIn</a></li>
             <li><a className="hover:text-white" href={LINKS.instagram} target="_blank" rel="noreferrer noopener">Instagram</a></li>
             <li><a className="hover:text-white" href={LINKS.officialSite} target="_blank" rel="noreferrer noopener">Official site</a></li>
-            <li><Link className="hover:text-white" to="/governance">Accountability policy</Link></li></ul></div>
+            <li><Link className="hover:text-white" to="/governance">Accountability policy</Link></li>
+            <li><Link className="hover:text-white" to="/members">Member portal</Link></li></ul></div>
         </div>
       </footer>
     </div>

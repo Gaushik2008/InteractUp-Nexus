@@ -15,6 +15,7 @@ import Governance from './pages/Governance'
 import Gallery from './pages/Gallery'
 import Contact from './pages/Contact'
 import Impact from './pages/Impact'
+import Members from './pages/Members'
 import Booth from './pages/Booth'
 import Streak from './pages/Streak'
 import LinkedInBuilder from './pages/LinkedInBuilder'
@@ -35,6 +36,7 @@ export default function App() {
         <Route path="gallery" element={<Gallery />} />
         <Route path="contact" element={<Contact />} />
         <Route path="impact" element={<Impact />} />
+        <Route path="members" element={<Members />} />
         <Route path="tools" element={<Tools />} />
         <Route path="booth" element={<Booth />} />
         <Route path="streak" element={<Streak />} />

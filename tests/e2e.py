@@ -1,7 +1,7 @@
 import sys, json, re, subprocess, time, urllib.parse
 from playwright.sync_api import sync_playwright
 BASE='http://localhost:4173'
-ROUTES=['/','/students','/colleges','/partners','/community','/initiatives','/immersion','/tools','/booth','/streak','/linkedin-builder','/circle-match','/gallery','/committee','/governance','/impact','/faq','/contact','/nope']
+ROUTES=['/','/students','/colleges','/partners','/community','/initiatives','/immersion','/tools','/booth','/streak','/linkedin-builder','/circle-match','/gallery','/committee','/governance','/impact','/faq','/contact','/members','/nope']
 res=[]; fails=[]
 def ok(name,cond,detail=''):
     res.append((name,bool(cond)))
