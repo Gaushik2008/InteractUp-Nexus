@@ -102,3 +102,15 @@ Notes: external links not yet click-verified. Streak "Newcomer" is the only leve
 | LinkedIn Portfolio Builder | /linkedin-builder | implemented | original post templates |
 | Find Your Perfect Circle | /circle-match | implemented (placeholder mapping) | official recommendation mapping |
 | "Peers online now" block | n/a | deliberately not recreated (no live data) | — |
+
+### Governance, gallery, contact (feat/lead-governance)
+| Item | Route | Status |
+|---|---|---|
+| Core Committee directory | /committee | implemented as honest "rosters pending" state; no member data |
+| 7 executive privileges (3 flagged "Organisation claim, unverified": endowment, community fund, classified privileges) | /committee | implemented |
+| Accountability policy (5 principles + tiers, public text) | /governance | implemented |
+| Gallery with 5 filters | /gallery | filters implemented; items PENDING (empty-state shown) |
+| Collaborate (3 tracks), applications, volunteer confirm + prefilled WhatsApp | /contact | implemented |
+| Impact & Brand report | /impact | partial: claimed stats only; full report PENDING |
+| Member portal / Master Admin | n/a | RESTRICTED: documented only, not recreated |
+Also added vercel.json (SPA rewrites) and moved desktop nav breakpoint to xl for 12 items.

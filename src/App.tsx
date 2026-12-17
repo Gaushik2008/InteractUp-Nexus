@@ -10,6 +10,11 @@ import Community from './pages/Community'
 import Faq from './pages/Faq'
 import Immersion from './pages/Immersion'
 import Tools from './pages/Tools'
+import Committee from './pages/Committee'
+import Governance from './pages/Governance'
+import Gallery from './pages/Gallery'
+import Contact from './pages/Contact'
+import Impact from './pages/Impact'
 import Booth from './pages/Booth'
 import Streak from './pages/Streak'
 import LinkedInBuilder from './pages/LinkedInBuilder'
@@ -25,6 +30,11 @@ export default function App() {
         <Route path="students" element={<Students />} />
         <Route path="colleges" element={<Colleges />} />
         <Route path="community" element={<Community />} />
+        <Route path="committee" element={<Committee />} />
+        <Route path="governance" element={<Governance />} />
+        <Route path="gallery" element={<Gallery />} />
+        <Route path="contact" element={<Contact />} />
+        <Route path="impact" element={<Impact />} />
         <Route path="tools" element={<Tools />} />
         <Route path="booth" element={<Booth />} />
         <Route path="streak" element={<Streak />} />

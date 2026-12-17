@@ -10,6 +10,10 @@ export const NAV = [
   { to: '/initiatives', label: 'Initiatives' },
   { to: '/immersion', label: 'Immersion' },
   { to: '/tools', label: 'Tools' },
+  { to: '/gallery', label: 'Gallery' },
+  { to: '/committee', label: 'Committee' },
+  { to: '/impact', label: 'Impact' },
+  { to: '/contact', label: 'Contact' },
   { to: '/faq', label: 'FAQ' },
 ]
 
@@ -21,16 +25,16 @@ export default function Layout() {
       <header className="sticky top-0 z-40 border-b border-white/10 bg-ink-950/85 backdrop-blur">
         <div className="container-page flex h-16 items-center justify-between">
           <Link to="/" className="font-display text-lg font-extrabold tracking-tight text-white">INTERACT<span className="text-accent-400">UP</span></Link>
-          <nav aria-label="Primary" className="hidden lg:flex gap-6 text-sm">
+          <nav aria-label="Primary" className="hidden xl:flex gap-4 text-sm">
             {NAV.map(n => <NavLink key={n.to} to={n.to} className={({isActive}) => isActive ? 'text-white' : 'text-slate-400 hover:text-white'}>{n.label}</NavLink>)}
           </nav>
           <div className="flex items-center gap-3">
             <a className="btn-primary hidden sm:inline-flex" href={LINKS.whatsappCommunity} target="_blank" rel="noreferrer noopener">Join community</a>
-            <button className="lg:hidden btn-ghost" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}>Menu</button>
+            <button className="xl:hidden btn-ghost" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}>Menu</button>
           </div>
         </div>
         {open && (
-          <nav id="mobile-nav" aria-label="Mobile" className="lg:hidden container-page flex flex-col gap-1 pb-4">
+          <nav id="mobile-nav" aria-label="Mobile" className="xl:hidden container-page flex flex-col gap-1 pb-4">
             {NAV.map(n => <NavLink key={n.to} to={n.to} onClick={() => setOpen(false)} className="rounded-lg px-3 py-2 text-slate-200 hover:bg-white/10">{n.label}</NavLink>)}
           </nav>
         )}
