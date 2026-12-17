@@ -48,3 +48,27 @@ Hero: 2–7 days, 20+ students, New Delhi, from ₹3,000/student/day. Pedagogy 4
 
 ## Open gaps to resolve before "implemented"
 Booth page direct audit; gallery media; committee rosters; Unstop rules (judging criteria, deadlines); Instagram/LinkedIn link checks; Impact report content; mind games/destinations list.
+
+## Verification classification (added with scaffold)
+Legend: CONFIRMED / PARTIALLY VERIFIED / PENDING / HISTORICAL / RESTRICTED. Implementation status is tracked separately.
+| Item | Class | Implemented |
+|---|---|---|
+| Hero, tagline, audiences | CONFIRMED | Home (partial) |
+| 13 initiatives (text) | CONFIRMED | /initiatives implemented |
+| Initiative filter-tab membership | PARTIALLY VERIFIED | no |
+| 6 live-project categories | CONFIRMED | /partners implemented |
+| 7 college benefits | CONFIRMED | no (/colleges stub) |
+| FAQ (4 Qs) | CONFIRMED | no |
+| Speaker Booth flow | PARTIALLY VERIFIED (/booth page not read directly) | no |
+| Gallery items + media | PENDING | no |
+| Streak system: levels beyond "Newcomer" | PENDING | no |
+| LinkedIn builder: generated post templates | PENDING | no |
+| Circle quiz: recommendation mapping | PENDING | no |
+| Announcements (3, May 2026) | HISTORICAL | no |
+| Committee profiles & tenures | PENDING (rosters loaded dynamically) | no |
+| Core Committee benefits (incl. 20-yr Board Share) | CONFIRMED text; financial claim UNVERIFIED — flag, never present as guaranteed | no |
+| Startup Launchpad, Mind Nutrients | CONFIRMED | no |
+| Member portal, leaderboard, tasks, ratings, logs, Career Vault | RESTRICTED | no (design only) |
+| Master Admin console | RESTRICTED | never public |
+| Immersion page | CONFIRMED (mind-game and destination names PENDING) | stub |
+| Unstop requirements | Supplied by team lead (see OFFICIAL_CONTENT.md) | n/a |

@@ -1,0 +1,11 @@
+# QA checklist
+- [ ] Every row in CONTENT_INVENTORY.md has status implemented/tested
+- [ ] No Stub pages remain
+- [ ] All external links open and are verified (WhatsApp, LinkedIn, Instagram, 2 forms)
+- [ ] Lighthouse a11y ≥ 90; keyboard nav; focus visible; reduced motion
+- [ ] Responsive at 375, 768, 1280
+- [ ] No secrets/admin UI/personal data in bundle
+- [ ] Financial/long-term claims flagged as organisation claims
+- [ ] Statistics labelled as claims; historical items dated
+- [ ] Deployed URL works with deep links; `npm run build` clean
+- [ ] Submission: live URL, repo, walkthrough video, docs, tools/AI disclosure, Word doc, Drive folder; re-check deadline on Unstop
