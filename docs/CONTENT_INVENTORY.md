@@ -72,3 +72,16 @@ Legend: CONFIRMED / PARTIALLY VERIFIED / PENDING / HISTORICAL / RESTRICTED. Impl
 | Master Admin console | RESTRICTED | never public |
 | Immersion page | CONFIRMED (mind-game and destination names PENDING) | stub |
 | Unstop requirements | Supplied by team lead (see OFFICIAL_CONTENT.md) | n/a |
+
+## Implementation status (feat/lead-audience-pages)
+| Item | Destination | Status |
+|---|---|---|
+| Work promise pathways (3) + stats (8, labelled claims) | /students | implemented (not yet tested on devices) |
+| 7 college benefits, 3 collaboration tracks | /colleges | implemented |
+| FAQ (4 Qs) + LinkedIn/Instagram | /faq | implemented |
+| Startup Launchpad (3 items, pitch form) | /community | implemented |
+| Mind Nutrients (intro, 3 benefits, application form) | /community | implemented |
+| Announcements (3, dated May 2026, archive) | /community | implemented |
+| 13 initiatives; 6 live-project categories | /initiatives, /partners | implemented |
+| Immersion, Booth, Gallery, Streak, LinkedIn builder, Circle quiz, Committee, Career Vault info, Accountability Policy (public-safe), Impact report, Contact | various | mapped, NOT implemented |
+Notes: external links not yet click-verified. Streak "Newcomer" is the only level text found.

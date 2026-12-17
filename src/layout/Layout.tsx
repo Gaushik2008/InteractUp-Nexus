@@ -9,6 +9,7 @@ export const NAV = [
   { to: '/community', label: 'Community' },
   { to: '/initiatives', label: 'Initiatives' },
   { to: '/immersion', label: 'Immersion' },
+  { to: '/faq', label: 'FAQ' },
 ]
 
 export default function Layout() {
