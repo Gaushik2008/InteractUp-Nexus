@@ -67,12 +67,12 @@ export default function Booth() {
         <canvas ref={canvas} width={600} height={80} className="mt-4 w-full rounded bg-ink-900" aria-hidden />
         {!SR && <p className="mt-3 text-sm text-slate-400">Live transcription isn't supported in this browser; type what you said after the timer.</p>}
         {micErr && <p role="alert" className="mt-3 text-sm text-accent-400">{micErr}</p>}
-        <div className="mt-4 flex gap-3">
+        <div className="mt-4 flex flex-wrap gap-3">
           <button className="btn-primary" disabled={running} onClick={start}>{result ? 'Try again' : 'Start 30s challenge'}</button>
           {running && <button className="btn-ghost" onClick={finish}>Stop now</button>}
         </div>
         <p className="mt-4 text-sm text-slate-400">Live transcript</p>
-        <textarea aria-label="Transcript" className="mt-1 w-full rounded-lg border border-white/15 bg-ink-900 p-3 text-white" rows={3} value={text} onChange={e => { setText(e.target.value); textRef.current = e.target.value }} placeholder="Your words will appear here…" />
+        <textarea aria-label="Transcript" className="field" rows={3} value={text} onChange={e => { setText(e.target.value); textRef.current = e.target.value }} placeholder="Your words will appear here…" />
         {!running && text && !result && <button className="btn-ghost mt-3" onClick={finish}>Evaluate</button>}
       </div>
       {result && <div className="card mt-6"><h2 className="text-xl font-bold">Your up-skilling diagnostic</h2>

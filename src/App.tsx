@@ -3,7 +3,7 @@ import Layout from './layout/Layout'
 import Home from './pages/Home'
 import Initiatives from './pages/Initiatives'
 import Partners from './pages/Partners'
-import Stub from './pages/Stub'
+import NotFound from './pages/NotFound'
 import Students from './pages/Students'
 import Colleges from './pages/Colleges'
 import Community from './pages/Community'
@@ -42,7 +42,7 @@ export default function App() {
         <Route path="circle-match" element={<CircleMatch />} />
         <Route path="faq" element={<Faq />} />
         <Route path="immersion" element={<Immersion />} />
-        <Route path="*" element={<Stub eyebrow="404" title="Page not found" owner="Lead" />} />
+        <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
   )

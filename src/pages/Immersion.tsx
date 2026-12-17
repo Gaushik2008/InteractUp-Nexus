@@ -37,7 +37,7 @@ function ProposalForm() {
   return (
     <form className="card max-w-2xl" onSubmit={e => { e.preventDefault(); window.open(`${D.WA_BASE}&text=${msg}`, '_blank', 'noopener') }}>
       <div className="grid gap-4 sm:grid-cols-2">
-        {fields.map(([k, label, type]) => <div key={k}><label htmlFor={k} className="text-sm font-semibold text-white">{label}</label><input id={k} type={type} required value={f[k]} onChange={set(k)} className="mt-1 w-full rounded-lg border border-white/15 bg-ink-900 px-3 py-2 text-white" /></div>)}
+        {fields.map(([k, label, type]) => <div key={k}><label htmlFor={k} className="text-sm font-semibold text-white">{label}</label><input id={k} type={type} required value={f[k]} onChange={set(k)} className="field" /></div>)}
       </div>
       <button className="btn-primary mt-6" type="submit">Continue to WhatsApp</button>
       <p className="mt-3 text-sm text-slate-400">Nothing is stored on this site. Your details are placed in a pre-filled WhatsApp message that you send yourself.</p>
@@ -49,7 +49,7 @@ export default function Immersion() {
   return (<>
     <PageHeader eyebrow="Institutional experiential learning · New Delhi" title="Where academic theory meets real-world execution.">InteractUp partners with universities and colleges to deliver customizable, multi-day immersion programmes in New Delhi, combining live market challenges, strategic mind games, and structured behavioural observation.</PageHeader>
     <section className="container-page py-8"><dl className="grid grid-cols-2 gap-4 md:grid-cols-4">{D.FACTS.map(([a, b]) => <div key={a} className="card"><dt className="text-xs text-slate-400">{a}</dt><dd className="mt-1 font-bold text-white">{b}</dd></div>)}</dl>
-      <div className="mt-6 flex gap-3"><a className="btn-primary" href="#proposal">Request proposal</a><a className="btn-ghost" href="#investment">Estimate investment</a></div></section>
+      <div className="mt-6 flex flex-wrap gap-3"><a className="btn-primary" href="#proposal">Request proposal</a><a className="btn-ghost" href="#investment">Estimate investment</a></div></section>
     <Section eyebrow="01 — Pedagogical architecture" title="Designed for Deans, IQAC & Placement Cells">
       <ol className="grid gap-4 md:grid-cols-4">{D.CYCLE.map(([t, d], i) => <li key={t} className="card"><span className="font-display text-accent-400">0{i + 1}</span><h3 className="mt-1 font-bold">{t}</h3><p className="mt-2 text-sm text-slate-300">{d}</p></li>)}</ol>
       <h3 className="mt-10 text-lg font-bold">Core competencies & technical capabilities</h3><p className="mb-3 text-sm text-slate-400">Calibrated for Management, Engineering, Law & Liberal Arts cohorts</p><Pills items={D.COMPETENCIES} />

@@ -1,55 +1,51 @@
-import { Link, NavLink, Outlet } from 'react-router-dom'
-import { useState } from 'react'
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
+import { useEffect, useState } from 'react'
 import { LINKS } from '../data/links'
+import { ScrollToTop } from '../hooks'
 
 export const NAV = [
-  { to: '/students', label: 'Students' },
-  { to: '/colleges', label: 'Colleges' },
-  { to: '/partners', label: 'Partners' },
-  { to: '/community', label: 'Community' },
-  { to: '/initiatives', label: 'Initiatives' },
-  { to: '/immersion', label: 'Immersion' },
-  { to: '/tools', label: 'Tools' },
-  { to: '/gallery', label: 'Gallery' },
-  { to: '/committee', label: 'Committee' },
-  { to: '/impact', label: 'Impact' },
-  { to: '/contact', label: 'Contact' },
-  { to: '/faq', label: 'FAQ' },
+  { to: '/students', label: 'Students' }, { to: '/colleges', label: 'Colleges' }, { to: '/partners', label: 'Partners' },
+  { to: '/community', label: 'Community' }, { to: '/initiatives', label: 'Initiatives' }, { to: '/immersion', label: 'Immersion' },
+  { to: '/tools', label: 'Tools' }, { to: '/gallery', label: 'Gallery' }, { to: '/committee', label: 'Committee' },
+  { to: '/impact', label: 'Impact' }, { to: '/faq', label: 'FAQ' }, { to: '/contact', label: 'Contact' },
 ]
+const link = ({ isActive }: { isActive: boolean }) => `relative py-1 transition ${isActive ? 'text-white after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:rounded after:bg-accent-400' : 'text-slate-400 hover:text-white'}`
 
 export default function Layout() {
   const [open, setOpen] = useState(false)
+  const loc = useLocation()
+  useEffect(() => setOpen(false), [loc.pathname])
+  useEffect(() => { const k = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false); window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k) }, [])
   return (
-    <div className="min-h-screen flex flex-col">
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:text-black focus:p-2">Skip to content</a>
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-ink-950/85 backdrop-blur">
-        <div className="container-page flex h-16 items-center justify-between">
-          <Link to="/" className="font-display text-lg font-extrabold tracking-tight text-white">INTERACT<span className="text-accent-400">UP</span></Link>
-          <nav aria-label="Primary" className="hidden xl:flex gap-4 text-sm">
-            {NAV.map(n => <NavLink key={n.to} to={n.to} className={({isActive}) => isActive ? 'text-white' : 'text-slate-400 hover:text-white'}>{n.label}</NavLink>)}
-          </nav>
-          <div className="flex items-center gap-3">
-            <a className="btn-primary hidden sm:inline-flex" href={LINKS.whatsappCommunity} target="_blank" rel="noreferrer noopener">Join community</a>
-            <button className="xl:hidden btn-ghost" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}>Menu</button>
+    <div className="flex min-h-screen flex-col">
+      <ScrollToTop />
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded focus:bg-white focus:p-2 focus:text-black">Skip to content</a>
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-ink-950/80 backdrop-blur-xl">
+        <div className="container-page flex h-16 items-center justify-between gap-4">
+          <Link to="/" aria-label="InteractUp Nexus home" className="flex items-center gap-2 font-display text-lg font-extrabold tracking-tight text-white">
+            <span aria-hidden className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-brand-500 to-accent-500 text-sm">IU</span>INTERACT<span className="-ml-1.5 text-accent-400">UP</span></Link>
+          <nav aria-label="Primary" className="hidden items-center gap-3.5 text-[13px] xl:flex">{NAV.map(n => <NavLink key={n.to} to={n.to} className={link}>{n.label}</NavLink>)}</nav>
+          <div className="flex items-center gap-2">
+            <a className="btn-primary hidden sm:inline-flex" href={LINKS.whatsappCommunity} target="_blank" rel="noreferrer noopener">Join us</a>
+            <button className="btn-ghost xl:hidden" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}>{open ? 'Close' : 'Menu'}</button>
           </div>
         </div>
-        {open && (
-          <nav id="mobile-nav" aria-label="Mobile" className="xl:hidden container-page flex flex-col gap-1 pb-4">
-            {NAV.map(n => <NavLink key={n.to} to={n.to} onClick={() => setOpen(false)} className="rounded-lg px-3 py-2 text-slate-200 hover:bg-white/10">{n.label}</NavLink>)}
-          </nav>
-        )}
+        {open && (<nav id="mobile-nav" aria-label="Mobile" className="container-page grid max-h-[75vh] grid-cols-2 gap-1 overflow-auto pb-4 xl:hidden">
+          {NAV.map(n => <NavLink key={n.to} to={n.to} className={({ isActive }) => `rounded-lg px-3 py-3 ${isActive ? 'bg-white/10 text-white' : 'text-slate-200 hover:bg-white/10'}`}>{n.label}</NavLink>)}
+          <a className="btn-primary col-span-2 mt-2" href={LINKS.whatsappCommunity} target="_blank" rel="noreferrer noopener">Join community</a>
+        </nav>)}
       </header>
       <main id="main" className="flex-1"><Outlet /></main>
-      <footer className="border-t border-white/10 py-10 text-sm text-slate-400">
-        <div className="container-page grid gap-6 md:grid-cols-3">
-          <div><p className="font-display font-bold text-white">INTERACTUP</p><p className="mt-2">Hackathon concept reimagining interactup.in. Not the official website. Statistics shown are claims made by the organisation.</p></div>
-          <div className="flex flex-col gap-1">{NAV.map(n => <Link key={n.to} to={n.to} className="hover:text-white">{n.label}</Link>)}</div>
-          <div className="flex flex-col gap-1">
-            <a className="hover:text-white" href={LINKS.whatsappContact} target="_blank" rel="noreferrer noopener">WhatsApp</a>
-            <a className="hover:text-white" href={LINKS.linkedin} target="_blank" rel="noreferrer noopener">LinkedIn</a>
-            <a className="hover:text-white" href={LINKS.instagram} target="_blank" rel="noreferrer noopener">Instagram</a>
-            <a className="hover:text-white" href={LINKS.officialSite} target="_blank" rel="noreferrer noopener">Official site</a>
-          </div>
+      <footer className="border-t border-white/10 bg-ink-900/60 py-12 text-sm text-slate-400">
+        <div className="container-page grid gap-8 md:grid-cols-4">
+          <div className="md:col-span-2"><p className="font-display text-lg font-bold text-white">INTERACT<span className="text-accent-400">UP</span></p><p className="mt-3 max-w-md">A hackathon concept reimagining interactup.in for the InteractUp Nexus challenge. This is not the official website. Statistics are claims made by the organisation; prototype tools run in your browser only.</p></div>
+          <div><p className="font-semibold text-white">Explore</p><ul className="mt-3 grid gap-1.5">{NAV.slice(0, 6).map(n => <li key={n.to}><Link to={n.to} className="hover:text-white">{n.label}</Link></li>)}</ul></div>
+          <div><p className="font-semibold text-white">Connect</p><ul className="mt-3 grid gap-1.5">
+            <li><a className="hover:text-white" href={LINKS.whatsappContact} target="_blank" rel="noreferrer noopener">WhatsApp</a></li>
+            <li><a className="hover:text-white" href={LINKS.linkedin} target="_blank" rel="noreferrer noopener">LinkedIn</a></li>
+            <li><a className="hover:text-white" href={LINKS.instagram} target="_blank" rel="noreferrer noopener">Instagram</a></li>
+            <li><a className="hover:text-white" href={LINKS.officialSite} target="_blank" rel="noreferrer noopener">Official site</a></li>
+            <li><Link className="hover:text-white" to="/governance">Accountability policy</Link></li></ul></div>
         </div>
       </footer>
     </div>

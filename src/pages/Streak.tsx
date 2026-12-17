@@ -14,7 +14,7 @@ export default function Streak() {
       <ul className="mb-6 space-y-2 text-slate-300"><li><strong className="text-white">Pauses on loss:</strong> losing does not reset your rank; your level is saved.</li><li><strong className="text-white">Resume journey:</strong> your next victory picks up where your streak paused.</li><li><strong className="text-white">LinkedIn verification:</strong> every certificate includes a secure database verification ID for resumes and job applications.</li></ul>
       <Prototype>this simulator is illustrative. Only the "Newcomer" level name is confirmed from the official site; the other levels and win thresholds are placeholders until the official ladder is provided. No certificates are issued here.</Prototype>
       <div className="card"><p className="text-sm text-slate-400">Current level</p><p className="text-2xl font-bold text-white">{LEVELS[level][0]}</p><p className="mt-1 text-slate-300">Win streak: {wins}</p>
-        <div className="mt-4 flex gap-3"><button className="btn-primary" onClick={win}>Win match</button><button className="btn-ghost" onClick={lose}>Lose match</button><button className="btn-ghost" onClick={reset}>Reset</button></div>
+        <div className="mt-4 flex flex-wrap gap-3"><button className="btn-primary" onClick={win}>Win match</button><button className="btn-ghost" onClick={lose}>Lose match</button><button className="btn-ghost" onClick={reset}>Reset</button></div>
         <ul aria-live="polite" className="mt-6 max-h-56 space-y-1 overflow-auto text-sm text-slate-300">{feed.map((f, i) => <li key={i}>{f}</li>)}</ul></div>
     </div></section></>)
 }

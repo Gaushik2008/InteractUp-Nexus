@@ -9,8 +9,8 @@ export default function LinkedInBuilder() {
   return (<><PageHeader eyebrow="Personal branding" title="LinkedIn portfolio builder">Turn your upskilling streaks and weekly wins into a ready-to-edit post.</PageHeader>
     <section className="section"><div className="container-page max-w-3xl"><Prototype>posts are generated from simple templates written for this concept, not InteractUp's original copy. Nothing is sent anywhere; review before posting.</Prototype>
       <div className="card space-y-4">
-        <div><label htmlFor="p" className="text-sm font-semibold text-white">Select your accomplishment</label><select id="p" value={preset} onChange={e => setPreset(e.target.value)} className="mt-1 w-full rounded-lg border border-white/15 bg-ink-900 p-2 text-white">{PRESETS.map(p => <option key={p}>{p}</option>)}</select></div>
-        <div><label htmlFor="w" className="text-sm font-semibold text-white">Describe your win in 1 sentence</label><input id="w" maxLength={200} value={win} onChange={e => setWin(e.target.value)} className="mt-1 w-full rounded-lg border border-white/15 bg-ink-900 p-2 text-white" /></div>
+        <div><label htmlFor="p" className="text-sm font-semibold text-white">Select your accomplishment</label><select id="p" value={preset} onChange={e => setPreset(e.target.value)} className="field">{PRESETS.map(p => <option key={p}>{p}</option>)}</select></div>
+        <div><label htmlFor="w" className="text-sm font-semibold text-white">Describe your win in 1 sentence</label><input id="w" maxLength={200} value={win} onChange={e => setWin(e.target.value)} className="field" /></div>
         <button className="btn-primary" onClick={gen}>Generate post</button>
         {post && <><pre className="whitespace-pre-wrap rounded-lg bg-ink-900 p-4 text-sm text-slate-200">{post}</pre><button className="btn-ghost" onClick={copy}>Copy post</button>{copied && <span role="status" className="ml-3 text-sm text-mint-400">Copied!</span>}</>}
       </div></div></section></>)
