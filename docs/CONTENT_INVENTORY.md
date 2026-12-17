@@ -85,3 +85,11 @@ Legend: CONFIRMED / PARTIALLY VERIFIED / PENDING / HISTORICAL / RESTRICTED. Impl
 | 13 initiatives; 6 live-project categories | /initiatives, /partners | implemented |
 | Immersion, Booth, Gallery, Streak, LinkedIn builder, Circle quiz, Committee, Career Vault info, Accountability Policy (public-safe), Impact report, Contact | various | mapped, NOT implemented |
 Notes: external links not yet click-verified. Streak "Newcomer" is the only level text found.
+
+### Immersion (feat/lead-immersion)
+| Item | Status |
+|---|---|
+| Hero facts, 4-stage cycle, 12 competencies, 4 workshops, 8 assessment dimensions, market challenge (6 skills), evenings, post-immersion, coverage (8), outcomes (8) | implemented |
+| Cohort estimator (verified 20 students x 2 days = ₹1,20,000, matches official) | implemented |
+| Proposal form -> pre-filled WhatsApp (no data stored) | implemented |
+| 10 mind games, +7 destinations, Day 1-7 itinerary tabs | PENDING (names/text not retrievable) |

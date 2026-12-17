@@ -8,6 +8,7 @@ import Students from './pages/Students'
 import Colleges from './pages/Colleges'
 import Community from './pages/Community'
 import Faq from './pages/Faq'
+import Immersion from './pages/Immersion'
 
 export default function App() {
   return (
@@ -20,7 +21,7 @@ export default function App() {
         <Route path="colleges" element={<Colleges />} />
         <Route path="community" element={<Community />} />
         <Route path="faq" element={<Faq />} />
-        <Route path="immersion" element={<Stub eyebrow="University Immersion" title="New Delhi immersion programme" owner="Agent B" />} />
+        <Route path="immersion" element={<Immersion />} />
         <Route path="*" element={<Stub eyebrow="404" title="Page not found" owner="Lead" />} />
       </Route>
     </Routes>
