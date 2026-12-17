@@ -93,3 +93,12 @@ Notes: external links not yet click-verified. Streak "Newcomer" is the only leve
 | Cohort estimator (verified 20 students x 2 days = ₹1,20,000, matches official) | implemented |
 | Proposal form -> pre-filled WhatsApp (no data stored) | implemented |
 | 10 mind games, +7 destinations, Day 1-7 itinerary tabs | PENDING (names/text not retrievable) |
+
+### Interactive tools (feat/lead-tools) — all PROTOTYPES, labelled on-page
+| Item | Route | Status | Data still needed from organisers |
+|---|---|---|---|
+| 30-Second Speaker Booth | /booth | implemented (browser-only; Web Speech API) | official topic list, scoring method |
+| Certificate Streak simulator | /streak | implemented | official level ladder and thresholds (only "Newcomer" confirmed) |
+| LinkedIn Portfolio Builder | /linkedin-builder | implemented | original post templates |
+| Find Your Perfect Circle | /circle-match | implemented (placeholder mapping) | official recommendation mapping |
+| "Peers online now" block | n/a | deliberately not recreated (no live data) | — |

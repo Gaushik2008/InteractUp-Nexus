@@ -9,6 +9,7 @@ export const NAV = [
   { to: '/community', label: 'Community' },
   { to: '/initiatives', label: 'Initiatives' },
   { to: '/immersion', label: 'Immersion' },
+  { to: '/tools', label: 'Tools' },
   { to: '/faq', label: 'FAQ' },
 ]
 

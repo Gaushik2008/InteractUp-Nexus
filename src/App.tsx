@@ -9,6 +9,11 @@ import Colleges from './pages/Colleges'
 import Community from './pages/Community'
 import Faq from './pages/Faq'
 import Immersion from './pages/Immersion'
+import Tools from './pages/Tools'
+import Booth from './pages/Booth'
+import Streak from './pages/Streak'
+import LinkedInBuilder from './pages/LinkedInBuilder'
+import CircleMatch from './pages/CircleMatch'
 
 export default function App() {
   return (
@@ -20,6 +25,11 @@ export default function App() {
         <Route path="students" element={<Students />} />
         <Route path="colleges" element={<Colleges />} />
         <Route path="community" element={<Community />} />
+        <Route path="tools" element={<Tools />} />
+        <Route path="booth" element={<Booth />} />
+        <Route path="streak" element={<Streak />} />
+        <Route path="linkedin-builder" element={<LinkedInBuilder />} />
+        <Route path="circle-match" element={<CircleMatch />} />
         <Route path="faq" element={<Faq />} />
         <Route path="immersion" element={<Immersion />} />
         <Route path="*" element={<Stub eyebrow="404" title="Page not found" owner="Lead" />} />

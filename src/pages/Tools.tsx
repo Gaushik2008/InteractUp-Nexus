@@ -1,0 +1,4 @@
+import { Link } from 'react-router-dom'
+import PageHeader from '../components/PageHeader'
+const T = [['/booth', '30-second speaker booth', 'Random topic, timer, live waveform and a quick diagnostic.'], ['/streak', 'Certificate streak system', 'See how the locked progress ladder works.'], ['/linkedin-builder', 'LinkedIn portfolio builder', 'Turn a win into a shareable post.'], ['/circle-match', 'Find your perfect circle', 'Three questions to match initiatives.']]
+export default function Tools() { return (<><PageHeader eyebrow="Interactive tools" title="Try InteractUp">Browser-only prototypes. No data leaves your device.</PageHeader><section className="section"><div className="container-page grid gap-4 md:grid-cols-2">{T.map(([to, t, d]) => <Link key={to} to={to} className="card hover:border-brand-400/60"><h2 className="text-lg font-bold">{t}</h2><p className="mt-2 text-slate-300">{d}</p></Link>)}</div></section></>) }
