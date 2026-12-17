@@ -47,9 +47,9 @@ function SidePeek({ open, onClose, returnRef }: { open: boolean; onClose: () => 
   if (!open) return null
   return (
     <div className="fixed inset-0 z-50">
-      <div data-testid="backdrop" className="absolute inset-0 bg-ink-950/70 backdrop-blur-sm" style={{ animation: 'fadeIn .25s ease both' }} onClick={onClose} aria-hidden />
+      <div data-testid="backdrop" className="absolute inset-0 bg-ink-950/70 backdrop-blur-sm" style={{ animation: 'fadeIn .45s var(--ease) both' }} onClick={onClose} aria-hidden />
       <aside ref={panel} id="side-nav" role="dialog" aria-modal="true" aria-label="Site navigation"
-        className="absolute right-0 top-0 flex h-full w-[min(24rem,92vw)] flex-col border-l border-white/10 bg-ink-900 shadow-2xl" style={{ animation: 'slideIn .3s cubic-bezier(.2,.8,.2,1) both' }}>
+        className="absolute right-0 top-0 flex h-full w-[min(24rem,92vw)] flex-col border-l border-white/10 bg-ink-900 shadow-2xl" style={{ animation: 'slideIn .55s var(--ease) both' }}>
         <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
           <span className="font-display text-lg font-extrabold text-white">INTERACT<span className="text-accent-400">UP</span></span>
           <button ref={closeBtn} className="btn-ghost !px-4" onClick={onClose} aria-label="Close navigation">Close ✕</button>
