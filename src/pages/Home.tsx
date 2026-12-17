@@ -26,7 +26,7 @@ export default function Home() {
         <p className="mt-1 text-sm text-slate-300">Get a topic, speak, see your diagnostic.</p>
       </Link>
       <div aria-hidden className="float absolute bottom-10 left-[6%] hidden h-14 w-14 rounded-full bg-accent-500/30 blur-md lg:block" style={{ animationDelay: '1.5s' }} />
-      <div className="container-page relative py-20 md:py-32" style={{ animation: 'rise .7s ease both' }}>
+      <div className="container-page relative py-20 md:py-32" style={{ animation: 'rise .95s cubic-bezier(.22,1,.36,1) both' }}>
         <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs text-slate-200"><span className="live-dot h-2 w-2 rounded-full bg-mint-400" aria-hidden />Free global public speaking & leadership community</p>
         <h1 className="gradient-text mt-6 max-w-4xl text-4xl font-extrabold leading-[1.1] sm:text-5xl md:text-7xl">You don't have to be great to start, but you have to start to be great.</h1>
         <p className="mt-6 max-w-2xl text-lg text-slate-300">Conquer stage fear, master impromptu speaking and debate, run live industry projects and connect with students, professionals and founders worldwide.</p>

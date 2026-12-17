@@ -9,7 +9,7 @@ export const NAV = [
   { to: '/tools', label: 'Tools' }, { to: '/gallery', label: 'Gallery' }, { to: '/committee', label: 'Committee' },
   { to: '/impact', label: 'Impact' }, { to: '/faq', label: 'FAQ' }, { to: '/contact', label: 'Contact' },
 ]
-const link = ({ isActive }: { isActive: boolean }) => `relative py-1 transition ${isActive ? 'text-white after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:rounded after:bg-accent-400' : 'text-slate-400 hover:text-white'}`
+const link = ({ isActive }: { isActive: boolean }) => `relative py-1 transition-colors duration-300 after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:origin-left after:rounded after:bg-accent-400 after:transition-transform after:duration-500 after:ease-[cubic-bezier(.22,1,.36,1)] ${isActive ? 'text-white after:scale-x-100' : 'text-slate-400 after:scale-x-0 hover:text-white hover:after:scale-x-50'}`
 
 export default function Layout() {
   const [open, setOpen] = useState(false)
@@ -30,8 +30,8 @@ export default function Layout() {
             <button className="btn-ghost xl:hidden" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}>{open ? 'Close' : 'Menu'}</button>
           </div>
         </div>
-        {open && (<nav id="mobile-nav" aria-label="Mobile" className="container-page grid max-h-[75vh] grid-cols-2 gap-1 overflow-auto pb-4 xl:hidden">
-          {NAV.map(n => <NavLink key={n.to} to={n.to} className={({ isActive }) => `rounded-lg px-3 py-3 ${isActive ? 'bg-white/10 text-white' : 'text-slate-200 hover:bg-white/10'}`}>{n.label}</NavLink>)}
+        {open && (<nav id="mobile-nav" aria-label="Mobile" className="menu-in container-page grid max-h-[75vh] grid-cols-2 gap-1 overflow-auto pb-4 xl:hidden">
+          {NAV.map(n => <NavLink key={n.to} to={n.to} className={({ isActive }) => `rounded-lg px-3 py-3 transition-colors duration-300 ${isActive ? 'bg-white/10 text-white' : 'text-slate-200 hover:bg-white/10'}`}>{n.label}</NavLink>)}
           <a className="btn-primary col-span-2 mt-2" href={LINKS.whatsappCommunity} target="_blank" rel="noreferrer noopener">Join community</a>
         </nav>)}
       </header>

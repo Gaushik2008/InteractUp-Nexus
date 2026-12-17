@@ -1,5 +1,6 @@
 @tailwind base; @tailwind components; @tailwind utilities;
 @layer base {
+  :root { --ease: cubic-bezier(.22,1,.36,1); --ease-soft: cubic-bezier(.4,0,.2,1); }
   html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
   body { @apply bg-ink-950 text-slate-200 font-sans antialiased; background-image: radial-gradient(60rem 30rem at 85% -10%, rgba(91,124,255,.12), transparent), radial-gradient(40rem 25rem at -10% 30%, rgba(255,157,61,.06), transparent); background-attachment: fixed; }
   h1,h2,h3 { @apply font-display text-white; letter-spacing: -0.015em; }
@@ -8,22 +9,29 @@
 }
 @layer components {
   .container-page { @apply mx-auto w-full max-w-page px-5 sm:px-6; }
-  .btn { @apply whitespace-nowrap inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition duration-200 active:scale-[.98] disabled:opacity-50 disabled:cursor-not-allowed; min-height: 44px; }
+  .btn { @apply whitespace-nowrap inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition duration-300 ease-[cubic-bezier(.22,1,.36,1)] active:scale-[.98] disabled:opacity-50 disabled:cursor-not-allowed; min-height: 44px; }
   .btn-primary { @apply btn bg-gradient-to-r from-brand-500 to-brand-600 text-white shadow-glow hover:brightness-110 hover:-translate-y-0.5; }
   .btn-ghost { @apply btn border border-white/15 text-white hover:bg-white/10 hover:border-white/30; }
-  .card { @apply rounded-2xl border border-white/10 bg-gradient-to-b from-ink-800/80 to-ink-800/40 p-6 transition duration-300; }
+  .card { @apply rounded-2xl border border-white/10 bg-gradient-to-b from-ink-800/80 to-ink-800/40 p-6 transition duration-500 ease-[cubic-bezier(.22,1,.36,1)]; }
   a.card:hover, .card-hover:hover { @apply -translate-y-1 border-brand-400/50 shadow-glow; }
+  .tab { @apply whitespace-nowrap inline-flex items-center justify-center rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold text-slate-300 hover:border-white/35 hover:bg-white/10 hover:text-white; min-height: 44px; transition: background-color .45s var(--ease), border-color .45s var(--ease), color .45s var(--ease), box-shadow .45s var(--ease), transform .3s var(--ease); }
+  .tab[aria-pressed='true'], .tab[aria-selected='true'] { @apply border-brand-400/70 bg-brand-500 text-white shadow-glow; }
+  .tab:active { transform: scale(.97); }
   .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.18em] text-accent-400; }
   .section { @apply py-16 md:py-24; }
   .gradient-text { background: linear-gradient(100deg,#fff 10%,#a9bcff 55%,#ffb86b 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .field { @apply mt-1 w-full rounded-xl border border-white/15 bg-ink-900 px-3 py-2.5 text-white placeholder:text-slate-500; min-height: 44px; }
   .icon-box { @apply grid h-11 w-11 place-items-center rounded-xl bg-brand-500/15 text-brand-400; }
 }
-@keyframes floaty { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
-@keyframes rise { from { opacity: 0; transform: translateY(18px) } to { opacity: 1; transform: none } }
+@keyframes floaty { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
+@keyframes rise { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: none } }
+@keyframes swapIn { from { opacity: 0; transform: translateY(12px) scale(.985) } to { opacity: 1; transform: none } }
+@keyframes menuIn { from { opacity: 0; transform: translateY(-8px) } to { opacity: 1; transform: none } }
 @keyframes pulseRing { 0% { box-shadow: 0 0 0 0 rgba(79,227,193,.5) } 100% { box-shadow: 0 0 0 12px rgba(79,227,193,0) } }
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
 .reveal.in { opacity: 1; transform: none; }
-.float { animation: floaty 6s ease-in-out infinite; }
+.float { animation: floaty 9s ease-in-out infinite; }
+.swap > * { animation: swapIn .8s var(--ease) both; animation-delay: calc(var(--i, 0) * 80ms); }
+.menu-in { animation: menuIn .45s var(--ease) both; }
 .live-dot { animation: pulseRing 1.8s infinite; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } .reveal { opacity: 1; transform: none; } }
