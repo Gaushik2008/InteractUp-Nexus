@@ -15,7 +15,7 @@ export default function Competitions() {
       <div key={f} className="swap mt-8 grid gap-6 md:grid-cols-2">
         {list.map((c, n) => (
           <article key={c.id} style={{ ['--i' as string]: n } as React.CSSProperties} className="card card-hover flex flex-col">
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-brand-400">{c.kind}</p>
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-brand-400">{c.kind}</p>
             <h2 className="mt-3 !text-2xl !leading-tight">{c.title}</h2>
             <p className="mt-4 text-slate-300">{c.body}</p>
             {c.facts && <ul className="mt-4 grid gap-1.5 border-l-2 border-accent-400 pl-4 text-sm text-slate-100">{c.facts.map(x => <li key={x}>{x}</li>)}</ul>}
@@ -23,7 +23,7 @@ export default function Competitions() {
               {c.registerUrl
                 ? <a className="btn-primary" href={c.registerUrl} target="_blank" rel="noopener noreferrer">Register on Unstop →</a>
                 : <><a className="btn-primary" href={waLink(c.title)} target="_blank" rel="noopener noreferrer">Register via WhatsApp →</a>
-                  <p className="mt-2 font-mono text-[11px] text-slate-500">Official form link not yet captured; the team will send it.</p></>}
+                  <p className="mt-2 font-mono text-xs text-slate-500">Official form link not yet captured; the team will send it.</p></>}
             </div>
           </article>))}
       </div>

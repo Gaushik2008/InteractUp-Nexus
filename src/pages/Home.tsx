@@ -30,7 +30,7 @@ function StageTimer() {
   return (
     <Link to="/booth" aria-label="Take the stage: open the 30-second speaker booth" className="group block border-2 border-slate-100 bg-ink-900 p-5 transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-x-1 hover:-translate-y-1 hover:shadow-hard">
       <div aria-hidden>
-        <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.2em] text-slate-300">
+        <div className="flex items-center justify-between font-mono text-xs uppercase tracking-[0.2em] text-slate-300">
           <span className="inline-flex items-center gap-2"><span className="live-dot h-2.5 w-2.5 rounded-full bg-brand-500" />Stage clock</span><span>30 sec</span>
         </div>
         <p className={`mt-4 font-mono text-[clamp(4.2rem,9vw,6.5rem)] font-bold leading-none tabular-nums ${s === 0 ? 'text-accent-400' : 'text-brand-500'}`}>{s === 0 ? 'TIME' : `00:${String(s).padStart(2, '0')}`}</p>
@@ -46,7 +46,7 @@ export default function Home() {
   const names = INITIATIVES.map(i => i.name)
   return (<>
     <section className="relative border-b border-white/15">
-      <div className="container-page grid gap-10 py-14 md:py-24 lg:grid-cols-[1.55fr_.7fr] lg:items-end" style={{ animation: 'rise .95s cubic-bezier(.22,1,.36,1) both' }}>
+      <div className="container-page grid gap-10 py-12 sm:py-16 md:py-24 2xl:py-36 lg:grid-cols-[1.55fr_.7fr] lg:items-end" style={{ animation: 'rise .95s cubic-bezier(.22,1,.36,1) both' }}>
         <div>
           <p className="eyebrow">Free global public speaking &amp; leadership community</p>
           <h1 className="mt-5 text-[clamp(2.5rem,6.4vw,5.4rem)]">You don't have to be great to <span className="mark">start</span>, but you have to <span className="mark">start</span> to be great.</h1>
@@ -59,7 +59,7 @@ export default function Home() {
         </div>
         <StageTimer />
       </div>
-      <div className="marquee border-t border-white/15 bg-brand-500 py-3 text-ink-950" aria-label="InteractUp's 13 initiatives">
+      <div className="marquee overflow-hidden border-t border-white/15 bg-brand-500 py-3 text-ink-950" aria-label="InteractUp's 13 initiatives">
         <div className="marquee__track" aria-hidden>
           {[0, 1].map(k => <ul key={k} className="flex shrink-0 items-center">{names.map(n => <li key={n} className="cond whitespace-nowrap px-5 text-xl">{n}<span className="pl-10 font-mono text-base">/</span></li>)}</ul>)}
         </div>
@@ -68,8 +68,8 @@ export default function Home() {
     </section>
 
     <section aria-label="InteractUp at a glance" className="border-b border-white/15"><div className="container-page py-8">
-      <dl className="grid grid-cols-2 gap-6 md:grid-cols-4">{STATS.slice(0, 4).map(([a, b]) => <div key={a} className="border-l-2 border-accent-400 pl-4"><dt className="cond break-words text-3xl text-slate-100 md:text-4xl">{a}</dt><dd className="mt-1 font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">{b}</dd></div>)}</dl>
-      <p className="mt-5 font-mono text-[11px] text-slate-500">Figures are claims made by the organisation, not independently verified.</p></div></section>
+      <dl className="grid grid-cols-2 gap-6 md:grid-cols-4">{STATS.slice(0, 4).map(([a, b]) => <div key={a} className="border-l-2 border-accent-400 pl-4"><dt className="cond break-words text-3xl text-slate-100 md:text-4xl">{a}</dt><dd className="mt-1 font-mono text-xs uppercase tracking-[0.16em] text-slate-400">{b}</dd></div>)}</dl>
+      <p className="mt-5 font-mono text-xs text-slate-500">Figures are claims made by the organisation, not independently verified.</p></div></section>
 
     <section className="section"><div className="container-page"><Reveal>
       <p className="eyebrow eyebrow-n">Four ways in</p><h2 className="mt-3 text-[clamp(2rem,4.6vw,3.6rem)]">Start where you belong</h2>
@@ -85,12 +85,12 @@ export default function Home() {
       <ul className="mt-10 border-t border-white/25">{COMPETITIONS.slice(0, 5).map(c => (
         <li key={c.id}><Link to="/competitions" className="group flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-white/25 px-2 py-5 transition-colors duration-500 ease-[cubic-bezier(.22,1,.36,1)] hover:bg-accent-400 hover:text-ink-950 md:px-4">
           <h3 className="text-lg !text-inherit group-hover:!text-ink-950 md:text-xl">{c.title}</h3>
-          <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-brand-400 group-hover:text-ink-950">{c.kind} →</span></Link></li>))}</ul>
+          <span className="font-mono text-xs uppercase tracking-[0.16em] text-brand-400 group-hover:text-ink-950">{c.kind} →</span></Link></li>))}</ul>
       <Link to="/competitions" className="btn-ghost mt-8">See all competitions</Link></Reveal></div></section>
 
     <section className="section border-y border-white/15 bg-ink-900"><div className="container-page"><Reveal>
       <p className="eyebrow eyebrow-n">13 specialised ecosystems</p><h2 className="mt-3 text-[clamp(2rem,4.6vw,3.6rem)]">Everything under one roof</h2>
-      <ol className="mt-10 grid gap-x-12 md:grid-cols-2">{INITIATIVES.map((i, n) => <li key={i.name} className="flex items-baseline gap-4 border-b border-white/15 py-4"><span className="w-7 shrink-0 font-mono text-xs text-brand-400">{String(n + 1).padStart(2, '0')}</span><div><h3 className="text-lg">{i.name}</h3><p className="mt-0.5 font-mono text-[11px] uppercase tracking-[0.12em] text-slate-400">{i.tagline}</p></div></li>)}</ol>
+      <ol className="mt-10 grid gap-x-12 md:grid-cols-2">{INITIATIVES.map((i, n) => <li key={i.name} className="flex items-baseline gap-4 border-b border-white/15 py-4"><span className="w-7 shrink-0 font-mono text-xs text-brand-400">{String(n + 1).padStart(2, '0')}</span><div><h3 className="text-lg">{i.name}</h3><p className="mt-0.5 font-mono text-xs uppercase tracking-[0.12em] text-slate-400">{i.tagline}</p></div></li>)}</ol>
       <Link to="/initiatives" className="btn-ghost mt-10">Read what each one does</Link></Reveal></div></section>
 
     <section className="section"><div className="container-page"><Reveal>
@@ -103,7 +103,7 @@ export default function Home() {
       <p className="eyebrow eyebrow-n">Try it now</p><h2 className="mt-3 text-[clamp(2rem,4.6vw,3.6rem)]">Interactive experiences</h2>
       <div className="mt-10 grid gap-8 md:grid-cols-3">{TOOLS.map(([to, t, d], n) => (
         <Link key={to} to={to} className="group relative block bg-paper p-6 text-ink-950 transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-x-1 hover:-translate-y-1 hover:shadow-hard">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-950/60">Admit one · No. {String(n + 1).padStart(2, '0')}</p>
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink-950/60">Admit one · No. {String(n + 1).padStart(2, '0')}</p>
           <h3 className="cond mt-6 text-3xl !text-ink-950">{t}</h3>
           <p className="mt-3 text-ink-950/75">{d}</p>
           <div className="relative my-6 border-t-2 border-dashed border-ink-950/35"><span aria-hidden className="absolute -left-8 -top-2.5 h-5 w-5 rounded-full bg-ink-950" /><span aria-hidden className="absolute -right-8 -top-2.5 h-5 w-5 rounded-full bg-ink-950" /></div>
